@@ -1,15 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Daniel Pliego — Portfolio CV</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Satoshi', 'Inter', 'ui-sans-serif', 'system-ui'],
+              serif: ['Fraunces', 'ui-serif', 'Georgia'],
+              mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular']
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .cat-shadow { box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+      @media print { .no-print { display: none !important } }
+    </style>
   </head>
-  <body class="bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-50">
+  <body class="bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-50 font-sans" id="top">
     <header class="sticky top-0 z-50 border-b bg-white/70 backdrop-blur dark:bg-neutral-950/70 dark:border-neutral-800">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <h1 class="font-semibold">Daniel Pliego</h1>
+        <h1 class="font-serif text-2xl tracking-tight">Daniel Pliego</h1>
         <nav class="flex gap-3 text-sm">
           <a href="#product" class="hover:underline">Product</a>
           <a href="#ventures" class="hover:underline">Ventures</a>
@@ -20,64 +39,122 @@
     </header>
 
     <main class="mx-auto max-w-6xl px-4 py-12 space-y-20">
-      <section id="hero" class="space-y-6">
-        <h2 class="text-4xl font-bold">Daniel Pliego</h2>
-        <p class="text-lg">Product/Brand Designer • Creative Technologist • Founder • Musician</p>
-        <p class="max-w-2xl text-neutral-600 dark:text-neutral-300">
-          I design conversion‑minded products and systems, build brands and web experiences, and spin up ventures and cultural projects. I’m opening space for great clients and collaborations.
-        </p>
-        <div class="flex gap-3 text-sm">
-          <a href="mailto:hello@casasoda.studio" class="border px-3 py-1.5 rounded-full">hello@casasoda.studio</a>
-          <a href="https://casasoda.studio" class="border px-3 py-1.5 rounded-full" target="_blank">Website</a>
-          <a href="https://github.com/" class="border px-3 py-1.5 rounded-full" target="_blank">GitHub</a>
+      <section id="hero" class="relative grid items-center gap-10 md:grid-cols-[1.2fr_.8fr]">
+        <div class="space-y-6">
+          <h2 class="font-serif text-5xl md:text-6xl leading-[1.05]">Product/Brand Designer • Creative Technologist • Founder • Musician</h2>
+          <p class="text-xl md:text-2xl text-neutral-700 dark:text-neutral-200 max-w-3xl">I design conversion‑minded products and systems, build brands and web experiences, and spin up ventures and cultural projects. I’m opening space for great clients and collaborations.</p>
+          <div class="flex flex-wrap items-center gap-3 text-sm">
+            <a href="mailto:hello@casasoda.studio" class="border px-3 py-1.5 rounded-full font-mono">hello@casasoda.studio</a>
+            <a href="https://casasoda.studio" target="_blank" class="border px-3 py-1.5 rounded-full">Website</a>
+            <a href="https://github.com/" target="_blank" class="border px-3 py-1.5 rounded-full">GitHub</a>
+          </div>
+        </div>
+        <div class="relative no-print">
+          <img src="https://placekitten.com/640/640" alt="cat" class="rounded-3xl cat-shadow rotate-1" />
+          <img src="https://placekitten.com/220/220" alt="cat" class="absolute -bottom-6 -left-6 rounded-2xl cat-shadow rotate-[-3deg] hidden md:block" />
         </div>
       </section>
 
-      <section id="product" class="space-y-6">
-        <h3 class="text-2xl font-semibold">Product / Design / Dev</h3>
+      <section id="product" class="space-y-8">
+        <div class="flex items-end justify-between">
+          <h3 class="text-3xl md:text-4xl font-serif">Product / Design / Dev</h3>
+          <span class="hidden md:inline-block text-xs font-mono border px-2 py-1 rounded-full">Soda & Clients</span>
+        </div>
         <div class="grid gap-6 md:grid-cols-2">
-          <div class="border rounded-2xl p-5">
-            <h4 class="font-medium">Finsera — Thematic Baskets <span class="text-xs border px-2 py-0.5 rounded-full">2024–25</span></h4>
-            <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-2">Investment analytics with watchlists, comparisons, returns attribution, and a cohesive DS across app and marketing.</p>
+          <div class="border rounded-3xl p-6">
+            <h4 class="font-medium text-xl">Casa Soda — Founder & Lead Designer <span class="ml-2 text-xs font-mono border px-2 py-0.5 rounded-full">2019–Present</span></h4>
+            <p class="text-base text-neutral-600 dark:text-neutral-300 mt-3">Studio leading brand, product UI, and web systems for startups and cultural projects.</p>
           </div>
-          <div class="border rounded-2xl p-5">
-            <h4 class="font-medium">Yardzen — Marketing Design System <span class="text-xs border px-2 py-0.5 rounded-full">2024–25</span></h4>
-            <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-2">Tokens, components, and page patterns enabling fast landings and A/B cycles.</p>
+          <div class="border rounded-3xl p-6">
+            <h4 class="font-medium text-xl">Finsera — Thematic Baskets <span class="ml-2 text-xs font-mono border px-2 py-0.5 rounded-full">2024–25</span></h4>
+            <p class="text-base text-neutral-600 dark:text-neutral-300 mt-3">Investment analytics with watchlists, comparisons, attribution, and a cohesive design system.</p>
+          </div>
+          <div class="border rounded-3xl p-6">
+            <h4 class="font-medium text-xl">Yardzen — Marketing Design System <span class="ml-2 text-xs font-mono border px-2 py-0.5 rounded-full">2024–25</span></h4>
+            <p class="text-base text-neutral-600 dark:text-neutral-300 mt-3">Tokens, components, and page patterns enabling fast landings and A/B cycles.</p>
+          </div>
+          <div class="border rounded-3xl p-6">
+            <h4 class="font-medium text-xl">Tierra de Monte — BioAgTech <span class="ml-2 text-xs font-mono border px-2 py-0.5 rounded-full">2025</span></h4>
+            <p class="text-base text-neutral-600 dark:text-neutral-300 mt-3">Brand uplift and regenerative storytelling with Impact & Science framing.</p>
+          </div>
+          <div class="border rounded-3xl p-6">
+            <h4 class="font-medium text-xl">Pedralbes Partners — Brand + Website <span class="ml-2 text-xs font-mono border px-2 py-0.5 rounded-full">2025</span></h4>
+            <p class="text-base text-neutral-600 dark:text-neutral-300 mt-3">Credibility‑focused M&A brand with clear narrative and case‑driven structure.</p>
+          </div>
+          <div class="border rounded-3xl p-6">
+            <h4 class="font-medium text-xl">Other Soda Clients</h4>
+            <ul class="mt-3 list-disc list-inside text-base text-neutral-700 dark:text-neutral-200">
+              <li>Product UI/UX for early‑stage startups</li>
+              <li>Marketing systems and landing frameworks</li>
+              <li>Frontend handoff and component libraries</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section id="ventures" class="space-y-6">
-        <h3 class="text-2xl font-semibold">Ventures</h3>
+      <section id="ventures" class="space-y-8">
+        <div class="flex items-end justify-between">
+          <h3 class="text-3xl md:text-4xl font-serif">Ventures</h3>
+          <img src="https://placekitten.com/120/120" alt="cat" class="hidden md:block rounded-xl cat-shadow rotate-2" />
+        </div>
         <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <div class="border rounded-2xl p-5">
-            <h4 class="font-medium">Casa de los Cactus — Festival</h4>
-            <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-2">Independent micro‑festival and cultural program with live sessions, workshops, and collaborations.</p>
+          <div class="border rounded-3xl p-6">
+            <h4 class="font-medium text-xl">Entreprenup</h4>
+            <p class="text-base text-neutral-600 dark:text-neutral-300 mt-3">Tools and content for creative founders to clarify scope, pricing, and agreements.</p>
           </div>
-          <div class="border rounded-2xl p-5">
-            <h4 class="font-medium">Clothing Capsules</h4>
-            <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-2">Limited‑run garments tied to music releases and collabs; POD‑ready storefront.</p>
+          <div class="border rounded-3xl p-6">
+            <h4 class="font-medium text-xl">High Gaang</h4>
+            <p class="text-base text-neutral-600 dark:text-neutral-300 mt-3">Street‑adjacent micro‑label and apparel capsules tied to music and culture.</p>
+          </div>
+          <div class="border rounded-3xl p-6">
+            <h4 class="font-medium text-xl">Pachefest</h4>
+            <p class="text-base text-neutral-600 dark:text-neutral-300 mt-3">Underground festival collaboration platforming art rock and experimental scenes.</p>
+          </div>
+          <div class="border rounded-3xl p-6">
+            <h4 class="font-medium text-xl">La Hora SAT</h4>
+            <p class="text-base text-neutral-600 dark:text-neutral-300 mt-3">Content series demystifying Mexican tax/ops for indie creatives and small studios.</p>
+          </div>
+          <div class="border rounded-3xl p-6">
+            <h4 class="font-medium text-xl">Casa de los Cactus — Festival</h4>
+            <p class="text-base text-neutral-600 dark:text-neutral-300 mt-3">Independent micro‑festival and cultural program with live sessions, workshops, and collaborations.</p>
+            <div class="mt-4 overflow-hidden rounded-2xl">
+              <iframe class="aspect-video w-full rounded-xl" src="https://www.youtube.com/embed/VIDEO_ID" title="Casa de los Cactus" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="music" class="space-y-6">
-        <h3 class="text-2xl font-semibold">Music</h3>
+      <section id="music" class="space-y-8">
+        <div class="flex items-end justify-between">
+          <h3 class="text-3xl md:text-4xl font-serif">Music</h3>
+          <span class="hidden md:inline-block text-xs font-mono border px-2 py-1 rounded-full">Felipe el Hombre • Plural</span>
+        </div>
         <div class="grid gap-6 md:grid-cols-2">
-          <div class="border rounded-2xl p-5">
-            <h4 class="font-medium">Plural — Element EP I</h4>
-            <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-2">Concept EP series around elements and inner work.</p>
+          <div class="border rounded-3xl p-6">
+            <h4 class="font-medium text-xl">Felipe el Hombre — Drummer</h4>
+            <p class="text-base text-neutral-600 dark:text-neutral-300 mt-3">Live shows and studio sessions. Selected clips below.</p>
+            <div class="mt-4 grid gap-4">
+              <iframe class="aspect-video w-full rounded-xl" src="https://www.youtube.com/embed/VIDEO_ID" title="Felipe el Hombre — Live" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              <iframe class="aspect-video w-full rounded-xl" src="https://www.youtube.com/embed/VIDEO_ID" title="Felipe el Hombre — Studio" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
           </div>
-          <div class="border rounded-2xl p-5">
-            <h4 class="font-medium">Live Session — Casa de los Cactus</h4>
-            <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-2">Band performance session in community venue.</p>
+          <div class="border rounded-3xl p-6">
+            <h4 class="font-medium text-xl">Plural — Band</h4>
+            <p class="text-base text-neutral-600 dark:text-neutral-300 mt-3">Concept EPs around elements and inner work; sessions and releases.</p>
+            <div class="mt-4 grid gap-4">
+              <iframe class="aspect-video w-full rounded-xl" src="https://www.youtube.com/embed/VIDEO_ID" title="Plural — Live Session" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              <iframe class="aspect-video w-full rounded-xl" src="https://www.youtube.com/embed/VIDEO_ID" title="Plural — Single Preview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="mx-auto max-w-6xl px-4 py-8 text-sm text-neutral-500">
-      <p>© 2025 Daniel Pliego. Built with TailwindCSS. Hosted on Netlify.</p>
+    <footer class="mx-auto max-w-6xl px-4 py-10 text-sm text-neutral-500">
+      <div class="flex items-center gap-4">
+        <img src="https://placekitten.com/80/80" alt="cat" class="rounded-full cat-shadow" />
+        <p class="font-mono">© 2025 Daniel Pliego. Built with TailwindCSS. Hosted on Netlify.</p>
+      </div>
     </footer>
   </body>
 </html>
